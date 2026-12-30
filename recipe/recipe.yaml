@@ -1,5 +1,5 @@
 context:
-  version: "0.4.0"
+  version: "0.5.0"
 
 package:
   name: numba-cfunc-compiler
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/n/numba-cfunc-compiler/numba_cfunc_compiler-${{ version }}.tar.gz
-  sha256: 0ed5249e8b8859e6a5e33ea01828e40a0058075c715b16b031a1220907e63b14
+  sha256: 7bedcc42082125bc2141fc3ffd1b6d0387cb8100462958e0542ca3a5a9ca7dd4
 
 build:
   number: 0
@@ -43,7 +43,7 @@ tests:
   - python:
       imports:
         - numba_cfunc_compiler
-        - numba_cfunc_compiler.numba_rt
+        - numba_cfunc_compiler.runtime
       pip_check: true
       python_version:
         - ${{ python_min }}.*
@@ -52,8 +52,8 @@ tests:
     then:
       script:
         - if: win
-          then: abi3audit %SP_DIR%/numba_cfunc_compiler/numba_rt/_py_nrt_init.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
-          else: abi3audit $SP_DIR/numba_cfunc_compiler/numba_rt/_py_nrt_init.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          then: abi3audit %SP_DIR%/numba_cfunc_compiler/runtime/_py_nrt_init.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit $SP_DIR/numba_cfunc_compiler/runtime/_py_nrt_init.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
       requirements:
         run:
           - abi3audit
